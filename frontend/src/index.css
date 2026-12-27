@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   TindaHUB Global Design Tokens
+   Midnight / charcoal / emerald-teal identity shared by every authenticated
+   module and the public experience. Light mode remains selectable via
+   data-theme="light" for users who opt in.
+   ========================================================================== */
+:root, :root:not([data-theme="light"]) {
+  --background: 210 46% 5%;
+  --foreground: 195 26% 95%;
+  --card: 210 36% 8%;
+  --card-foreground: 195 26% 95%;
+  --primary: 173 78% 45%;
+  --primary-foreground: 200 60% 6%;
+  --secondary: 210 28% 13%;
+  --secondary-foreground: 195 20% 90%;
+  --muted: 210 26% 12%;
+  --muted-foreground: 200 14% 62%;
+  --accent: 173 42% 15%;
+  --accent-foreground: 173 72% 72%;
+  --destructive: 0 68% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 202 24% 17%;
+  --input: 202 24% 21%;
+  --ring: 173 78% 48%;
+}
+
+:root[data-theme="light"] {
+  --background: 210 20% 98%; --foreground: 222 30% 14%;
+  --card: 0 0% 100%; --card-foreground: 222 30% 14%;
+  --primary: 173 80% 26%; --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 94%; --secondary-foreground: 222 30% 20%;
+  --muted: 210 20% 95%; --muted-foreground: 215 14% 40%;
+  --accent: 173 40% 93%; --accent-foreground: 173 80% 20%;
+  --destructive: 0 72% 46%; --destructive-foreground: 0 0% 100%;
+  --border: 214 20% 88%; --input: 214 20% 82%; --ring: 173 80% 32%;
+}
+
+* { @apply border-border; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-image: radial-gradient(circle at 85% -10%, hsl(var(--primary) / 0.07), transparent 42%);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+:focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+
+/* Refined scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.45); background-clip: content-box; }
+
+/* ---------- Global motion language ---------- */
+@keyframes th-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes th-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes th-pop { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes th-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes th-shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes th-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(280%); } }
+
+.th-anim-in { animation: th-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-anim-pop { animation: th-pop 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-overlay-in { animation: th-overlay-in 180ms ease-out both; }
+.th-anim-toast { animation: th-slide-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.th-skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted) / 0.55) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: th-shimmer 1.6s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+.th-progress-bar::after {
+  content: ""; position: absolute; inset: 0; width: 35%; border-radius: inherit;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.7), transparent);
+  animation: th-indeterminate 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
